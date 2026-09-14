@@ -100,6 +100,7 @@ type
     sfSkipDo ## Don't add `do` token for post-statments
     sfOneLine ## Use single-line formatting (if possible)
     sfStackDot ## Stack multiple dot-calls
+    sfBreakDot ## Break before this dot without stacking preceding calls
     sfStackDotInCall ## Stacked dotting opportunity
     sfParDo ## Add parens to `do` to avoid dot-expr ambiguity
 
@@ -1523,8 +1524,6 @@ proc gsub(g: var TOutput, n: PNode, flags: SubFlags, extra: int) =
         put(g, tkParRi, $tkParRi)
     elif n.len >= 1:
       let
-        nameFlags =
-          (flags * {sfStackDot, sfNoIndent, sfLongIndent}) + {sfStackDotInCall}
         stackDot =
           if n[0].kind == nkDotExpr:
             let dot = n[0]
@@ -1534,6 +1533,13 @@ proc gsub(g: var TOutput, n: PNode, flags: SubFlags, extra: int) =
             )
           else:
             false
+        nameFlags =
+          (flags * {sfStackDot, sfNoIndent, sfLongIndent}) + {sfStackDotInCall} + (
+            if stackDot and sfStackDot notin flags:
+              {sfBreakDot}
+            else:
+              {}
+          )
 
       gsub(g, n[0], nameFlags)
 
@@ -1660,14 +1666,14 @@ proc gsub(g: var TOutput, n: PNode, flags: SubFlags, extra: int) =
     else:
       let
         stackDot =
-          sfStackDot in flags or (
+          sfBreakDot in flags or sfStackDot in flags or (
             g.overflows(lsub(g, n[0]) + lsub(g, n[1]) + 1) and
             isStackedCall(n[0], sfStackDotInCall in flags)
           )
         stackNL = stackDot and sfStackDotInCall in flags
         subFlags =
           flags * {sfNoIndent, sfLongIndent} + {sfParDo} + (
-            if stackDot:
+            if stackDot and sfBreakDot notin flags:
               {sfStackDot}
             else:
               {}
