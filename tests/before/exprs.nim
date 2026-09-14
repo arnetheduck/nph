@@ -123,6 +123,8 @@ let test2 = someSimpleResult.fff(v).valueOr: 3
 
 let test2 = someSimpleResult(aaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbb, ccccccccccccccccccccc, ddddddddddddd).valueOr: 3
 
+let msg = AutonatV2Msg.decode(await stream.readLp(AutonatV2MsgLpSize)).valueOrRaise(AutonatV2Error)
+
 var aaaaaaaaaaaaaaaaaaaaaaaa = bbbbbbbbbbbbbbbbbbbb.cccccccccccccccccccc[].ddddddddddddddddddddd
 
 aaaaaaaaaaaaaaaaaaaaaaaa = bbbbbbbbbbbbbbbbbbbb.cccccccccccccccccccc[].ddddddddddddddddddddd

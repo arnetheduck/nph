@@ -182,6 +182,9 @@ let test2 = someSimpleResult(
 ).valueOr:
   3
 
+let msg = AutonatV2Msg.decode(await stream.readLp(AutonatV2MsgLpSize))
+  .valueOrRaise(AutonatV2Error)
+
 var aaaaaaaaaaaaaaaaaaaaaaaa =
   bbbbbbbbbbbbbbbbbbbb.cccccccccccccccccccc[].ddddddddddddddddddddd
 
