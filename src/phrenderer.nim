@@ -1527,15 +1527,14 @@ proc gsub(g: var TOutput, n: PNode, flags: SubFlags, extra: int) =
         stackDot =
           if n[0].kind == nkDotExpr:
             let dot = n[0]
-            sfStackDot in flags or (
-              g.overflows(lsub(g, n)) and
-              isStackedCall(dot[0], true)
-            )
+            sfStackDot in flags or
+              (g.overflows(lsub(g, n)) and isStackedCall(dot[0], true))
           else:
             false
         nameFlags =
           (flags * {sfStackDot, sfNoIndent, sfLongIndent}) + {sfStackDotInCall} + (
-            if stackDot and sfStackDot notin flags:
+            if stackDot and sfStackDot notin flags and n[0][0].kind == nkCall and
+                not isStackedCall(n[0][0], false):
               {sfBreakDot}
             else:
               {}
