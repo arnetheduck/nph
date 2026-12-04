@@ -1,5 +1,17 @@
 # Changelog
 
+# Unreleased
+
+* Add `--line-ranges:START-END` (repeatable) to format only the given line
+  ranges, like Black's `--line-ranges`. Ranges are expanded to the smallest
+  statements that contain them (at any nesting depth): e.g. selecting a block
+  inside a function reformats only that block, leaving the function signature
+  and sibling blocks (such as an `if` block) untouched. If a range needs no
+  reformatting nothing changes. If the input uses a non-canonical indentation
+  (so the spliced result would not be valid Nim) it falls back to reformatting
+  the whole top-level statement. The result is always valid Nim code. Works
+  with `--check` and `--diff`.
+
 # 0.7.0
 
 0.7.0 brings several formatting changes to the table meaning that projects using

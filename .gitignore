@@ -7,6 +7,7 @@ nimble.paths
 *.nph.yaml
 !tests/after/*.nph.yaml
 !tests/before/*.nph.yaml
+tests/line-ranges/*.actual.nim
 tests/test_formatter
 playground/
 /src/nph

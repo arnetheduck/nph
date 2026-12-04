@@ -47,3 +47,7 @@ jobs:
 
           ./nph src
           git diff --exit-code
+
+      - name: Test line ranges
+        run: |
+          nimble lr

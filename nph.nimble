@@ -46,6 +46,30 @@ task f, "Format":
       echo file
       exec &"""../../nph {quoteShell(file)} --outDir:../after --debug"""
 
+task lr, "Test line range formatting":
+  build()
+
+  for f in sorted(listFiles("tests/line-ranges")):
+    if f[^7 ..^ 1] == ".ranges":
+      let name = f.splitFile.name
+      var cmd = "./nph " & quoteShell("tests/line-ranges/" & name & ".nim")
+      for r in readFile(f).splitLines():
+        if r.len > 0:
+          cmd &= " --line-ranges:" & r
+
+      cmd &= " --out:" & quoteShell("tests/line-ranges/" & name & ".actual.nim")
+      exec cmd
+
+      let
+        actual = readFile("tests/line-ranges/" & name & ".actual.nim")
+        expected = readFile("tests/line-ranges/" & name & ".expected.nim")
+
+      if actual != expected:
+        echo "FAIL: " & name
+        quit 1
+
+  echo "line-ranges tests passed"
+
 proc formatProject(name, url, branch: string, dirs: openArray[string], reset: bool) =
   if not dirExists("playground"):
     mkdir("playground")
