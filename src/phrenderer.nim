@@ -1534,7 +1534,7 @@ proc gsub(g: var TOutput, n: PNode, flags: SubFlags, extra: int) =
         nameFlags =
           (flags * {sfStackDot, sfNoIndent, sfLongIndent}) + {sfStackDotInCall} + (
             if stackDot and sfStackDot notin flags and n[0][0].kind == nkCall and
-                not isStackedCall(n[0][0], false):
+                not isStackedCall(n[0][0], false) and not g.overflows(lsub(g, n[0][0])):
               {sfBreakDot}
             else:
               {}

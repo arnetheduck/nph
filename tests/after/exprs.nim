@@ -185,6 +185,14 @@ let test2 = someSimpleResult(
 let msg = AutonatV2Msg.decode(await stream.readLp(AutonatV2MsgLpSize))
   .valueOrRaise(AutonatV2Error)
 
+proc peerInfoExample() =
+  PeerInfo
+    .tryNew(
+      key, listenAddrs, protocols, protoVersion, agentVersion, addressMappers,
+      addressPolicy, announcedAddrs,
+    )
+    .valueOrRaise(PeerInfoError)
+
 var aaaaaaaaaaaaaaaaaaaaaaaa =
   bbbbbbbbbbbbbbbbbbbb.cccccccccccccccccccc[].ddddddddddddddddddddd
 
