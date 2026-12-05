@@ -13,7 +13,7 @@ jobs:
         include:
           - name: linux_x64
             builder: ubuntu-latest
-          - name: macosx_x64
+          - name: macosx_arm64
             builder: macos-latest
           - name: windows_x64
             builder: windows-latest
@@ -31,9 +31,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - uses: nim-lang/setup-nimble-action@d27cc947821b39107883efa4a65f890a12d7d7d8
+      - uses: nim-lang/setup-nimble-action@v2
         with:
-          nimble-version: '0.20.1'
+          nimble-version: '0.28.0'
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build nph
@@ -47,3 +47,7 @@ jobs:
 
           ./nph src
           git diff --exit-code
+
+      - name: Test line ranges
+        run: |
+          nimble lr
