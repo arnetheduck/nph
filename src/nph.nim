@@ -209,16 +209,20 @@ proc printDiff(input, output, infile: string, color: bool) =
             stdout.writeLine("+" & ln)
 
 proc parseLineRange(s: string): LineRange =
-  let parts = s.split('-')
-  if parts.len != 2 or not parts[0].allIt(it.isDigit()) or
-      not parts[1].allIt(it.isDigit()) or parts[0].parseInt < 1 or
-      parts[1].parseInt < parts[0].parseInt:
+  let parts =
+    try:
+      s.split('-').mapIt(it.parseInt())
+    except ValueError:
+      quit(
+        "[Error] invalid line range '" & s & "', expected START-END", ErrLineRangeFailed
+      )
+
+  if parts.len != 2 or parts[0] < 1 or parts[1] < parts[0]:
     quit(
       "[Error] invalid line range '" & s & "', expected START-END", ErrLineRangeFailed
     )
 
-  result.start = parts[0].parseInt
-  result.stop = parts[1].parseInt
+  LineRange(start: parts[0], stop: parts[1])
 
 proc topStmts(n: PNode): seq[PNode] =
   ## The top-level statements of a parsed file (the root is always nkStmtList)
